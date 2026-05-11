@@ -1,0 +1,202 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Códigos de Pago</title>
+  <style>
+    :root {
+      --luz: #ffeb3b;
+      --gas: #ff9800;
+      --agua: #00bcd4;
+      --internet: #e0e0e0;
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      font-family: sans-serif;
+      background-color: #f0f2f5;
+      padding: 15px;
+      margin: 0;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+
+    .container {
+      width: 100%;
+      max-width: 450px;
+    }
+
+    .section-title {
+      font-size: 1.1rem;
+      font-weight: bold;
+      margin: 20px 0 10px 5px;
+      color: #444;
+      border-left: 4px solid #333;
+      padding-left: 10px;
+    }
+
+    .card {
+      background: white;
+      border-radius: 10px;
+      padding: 12px;
+      margin-bottom: 10px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      box-shadow: 0 2px 4px rgba(0,0,0,0.05);
+    }
+
+    .info {
+      display: flex;
+      flex-direction: column;
+      min-width: 0;
+      flex: 1;
+    }
+
+    .name {
+      font-size: 0.85rem;
+      color: #666;
+      margin-bottom: 2px;
+    }
+
+    .code {
+      font-size: 1.1rem;
+      font-weight: bold;
+      font-family: monospace;
+      word-break: break-all;
+    }
+
+    .btn {
+      border: none;
+      padding: 10px 15px;
+      border-radius: 6px;
+      font-weight: bold;
+      cursor: pointer;
+      min-width: 80px;
+      text-align: center;
+      touch-action: manipulation;
+    }
+
+    .btn:active {
+      opacity: 0.7;
+      transform: scale(0.96);
+    }
+
+    .gas { background-color: var(--gas); color: white; }
+    .agua { background-color: var(--agua); color: white; }
+    .luz { background-color: var(--luz); color: #333; }
+    .net { background-color: var(--internet); color: #333; }
+
+    #toast {
+      visibility: hidden;
+      background-color: #333;
+      color: #fff;
+      text-align: center;
+      border-radius: 20px;
+      padding: 8px 16px;
+      position: fixed;
+      bottom: 20px;
+      left: 50%;
+      transform: translateX(-50%);
+      font-size: 14px;
+      z-index: 9999;
+      max-width: 90%;
+      white-space: nowrap;
+    }
+
+    #toast.show {
+      visibility: visible;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <div class="section-title">GAS</div>
+
+    <div class="card">
+      <div class="info"><span class="name">Fabrizzio (EFLL)</span><span class="code">1772056</span></div>
+      <button class="btn gas" onclick="copyNumber('1772056')">COPIAR</button>
+    </div>
+
+    <div class="card">
+      <div class="info"><span class="name">Lina (LCTR)</span><span class="code">1740695</span></div>
+      <button class="btn gas" onclick="copyNumber('1740695')">COPIAR</button>
+    </div>
+
+    <div class="card">
+      <div class="info"><span class="name">Mirador (LRV)</span><span class="code">1804129</span></div>
+      <button class="btn gas" onclick="copyNumber('1804129')">COPIAR</button>
+    </div>
+
+    <div class="section-title">AGUA</div>
+
+    <div class="card">
+      <div class="info"><span class="name">Mío (Juan Pasapera)</span><span class="code">6540014</span></div>
+      <button class="btn agua" onclick="copyNumber('6540014')">COPIAR</button>
+    </div>
+
+    <div class="card">
+      <div class="info"><span class="name">Mirador (LCTR)</span><span class="code">6540912</span></div>
+      <button class="btn agua" onclick="copyNumber('6540912')">COPIAR</button>
+    </div>
+
+    <div class="section-title">LUZ</div>
+
+    <div class="card">
+      <div class="info"><span class="name">Mío (Juan Pasapera)</span><span class="code">2488986</span></div>
+      <button class="btn luz" onclick="copyNumber('2488986')">COPIAR</button>
+    </div>
+
+    <div class="card">
+      <div class="info"><span class="name">Mirador (LCTR)</span><span class="code">2345199</span></div>
+      <button class="btn luz" onclick="copyNumber('2345199')">COPIAR</button>
+    </div>
+
+    <div class="section-title">INTERNET</div>
+
+    <div class="card">
+      <div class="info"><span class="name">Único (Lovisilda R.)</span><span class="code">25832330</span></div>
+      <button class="btn net" onclick="copyNumber('25832330')">COPIAR</button>
+    </div>
+  </div>
+
+  <div id="toast">Copiado al portapapeles</div>
+
+  <script>
+    function showToast(message) {
+      const toast = document.getElementById("toast");
+      toast.textContent = message;
+      toast.className = "show";
+      setTimeout(() => { toast.className = ""; }, 1500);
+    }
+
+    async function copyNumber(text) {
+      try {
+        if (navigator.clipboard && window.isSecureContext) {
+          await navigator.clipboard.writeText(text);
+        } else {
+          const input = document.createElement("textarea");
+          input.value = text;
+          input.setAttribute("readonly", "");
+          input.style.position = "absolute";
+          input.style.left = "-9999px";
+          document.body.appendChild(input);
+          input.select();
+          input.setSelectionRange(0, input.value.length);
+          document.execCommand("copy");
+          document.body.removeChild(input);
+        }
+
+        showToast("Copiado: " + text);
+      } catch (error) {
+        showToast("No se pudo copiar");
+        console.error(error);
+      }
+    }
+  </script>
+</body>
+</html>
